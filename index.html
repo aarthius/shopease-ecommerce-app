@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div style="padding: 20px 30px 0;">
+        <h2>All Products</h2>
+    </div>
+
+    <div class="filter-bar">
+        <input type="text" id="searchInput" placeholder="🔍 Search products..." oninput="applyFilters()">
+
+        <div class="price-filter-inline">
+            <span>Up to ₹<strong id="priceValue">100000</strong></span>
+            <input type="range" id="priceRange" min="0" max="100000" value="100000" step="500" oninput="applyFilters()">
+        </div>
+
+        <div class="radio-group">
+            <label><input type="radio" name="category" value="All" checked onchange="applyFilters()"> All</label>
+            <label><input type="radio" name="category" value="Books" onchange="applyFilters()"> Books</label>
+            <label><input type="radio" name="category" value="Beauty" onchange="applyFilters()"> Beauty</label>
+            <label><input type="radio" name="category" value="Skincare" onchange="applyFilters()"> Skincare</label>
+            <label><input type="radio" name="category" value="Electronics" onchange="applyFilters()"> Electronics</label>
+        </div>
+    </div>
+
+    <div id="productContainer"></div>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/products.js"></script>
+    <script>
+        renderNav();
+    </script>
+</body>
+</html>
